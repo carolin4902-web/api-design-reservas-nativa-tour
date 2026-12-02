@@ -63,7 +63,7 @@ class ReservaRepository:
             update_data["precio_total"] = precio_total
         for field, value in update_data.items():
             setattr(db_reserva, field, value)
-        db_reserva.updated_at = datetime.now(timezone.utc)
+        db_reserva.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         self.session.add(db_reserva)
         await self.session.flush()
         await self.session.refresh(db_reserva)

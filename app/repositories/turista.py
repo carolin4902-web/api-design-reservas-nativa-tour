@@ -57,7 +57,7 @@ class TuristaRepository:
         update_data: dict[str, Any] = turista_in.model_dump(exclude_unset=True)
         for field, value in update_data.items():
             setattr(db_turista, field, value)
-        db_turista.updated_at = datetime.now(timezone.utc)
+        db_turista.updated_at = datetime.now(timezone.utc).replace(tzinfo=None)
         self.session.add(db_turista)
         await self.session.flush()
         await self.session.refresh(db_turista)
