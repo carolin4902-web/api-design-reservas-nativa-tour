@@ -18,3 +18,7 @@ venv/
 *.db
 *.sqlite3
 
+
+.venv/
+.env
+*.db
